@@ -89,6 +89,11 @@ async function start() {
     res.json({ tasks });
   });
 
+  app.get('/api/download/android-v19', (_req, res) => {
+    const zipPath = path.resolve(process.cwd(), 'public', 'MealBot-v1_19.zip');
+    res.download(zipPath, 'MealBot-v1_19.zip');
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
